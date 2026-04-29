@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Artisan Coffee Hub - Premium specialty coffee shop with sustainable sourcing and expert brewing">
+    <meta name="keywords" content="artisan coffee, specialty coffee, organic, sustainable, barista">
+    
+    <title>Artisan Coffee Hub | Premium Coffee Experience</title>
+    
+    <!-- Preload critical assets -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E☕%3C/text%3E%3C/svg%3E">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "CafeOrCoffeeShop",
+        "name": "Artisan Coffee Hub",
+        "description": "Premium specialty coffee shop serving ethically sourced artisan coffee",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "456 Brew Street",
+            "addressLocality": "Metropolis",
+            "postalCode": "10001",
+            "addressCountry": "US"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 40.7128,
+            "longitude": -74.0060
+        },
+        "openingHours": [
+            "Mo-Fr 06:30-22:00",
+            "Sa-Su 07:00-23:00"
+        ],
+        "priceRange": "$$",
+        "servesCuisine": "Coffee, Pastries, Light Meals"
+    }
+    </script>
+    <style>
+/* ===== WORKSHOPS SECTION - FIXED ===== */
+.workshops-section {
+    background: #f8f5f2;
+    position: relative;
+    padding: 5rem 0 !important;
+}
+
+.workshops-section .section-title {
+    font-size: 3rem;
+    color: #2C1810;
+    margin-bottom: 1rem;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.workshops-section .section-subtitle {
+    color: #5D4037;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.workshops-section .section-description {
+    color: #666;
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Workshop Card */
+.workshop-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    border: 1px solid #eee;
+    height: 100%;
+    margin-bottom: 2rem;
+}
+
+.workshop-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.workshop-images {
+    position: relative;
+}
+
+.main-image {
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+}
+
+.main-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.workshop-card:hover .main-image img {
+    transform: scale(1.05);
+}
+
+.date-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #5D4037;
+    color: white;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    z-index: 2;
+}
+
+.thumbnail-images {
+    display: flex;
+    height: 100px;
+    border-top: 2px solid white;
+}
+
+.thumbnail-images img {
+    width: 50%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.thumbnail-images img:hover {
+    opacity: 0.8;
+    transform: scale(1.02);
+}
+
+.thumbnail-images img:first-child {
+    border-right: 1px solid white;
+}
+
+.workshop-content {
+    padding: 1.5rem;
+}
+
+.workshop-title {
+    color: #2C1810;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+.workshop-text {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    min-height: 80px;
+}
+
+.workshop-details {
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    padding: 1rem 0;
+    margin: 1.5rem 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.workshop-details .detail {
+    flex: 1;
+    text-align: center;
+}
+
+.workshop-details .detail i {
+    color: #5D4037;
+    font-size: 1.5rem;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.workshop-details .detail .small {
+    color: #666;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* Grid System */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: -15px;
+    margin-left: -15px;
+}
+
+.col-lg-4 {
+    flex: 0 0 33.333333%;
+    max-width: 33.333333%;
+    padding-right: 15px;
+    padding-left: 15px;
+}
+
+.col-md-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+    padding-right: 15px;
+    padding-left: 15px;
+}
+
+.mb-4 {
+    margin-bottom: 1.5rem !important;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .col-lg-4 {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+}
+
+@media (max-width: 768px) {
+    .col-lg-4,
+    .col-md-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    
+    .workshops-section {
+        padding: 3rem 0 !important;
+    }
+}
+</style>
+</head>
+<body>
+    <!-- === Preloader === -->
+    <div class="preloader">
+        <div class="preloader-content">
+            <div class="coffee-cup">
+                <div class="cup"></div>
+                <div class="steam">
+                    <div class="steam-1"></div>
+                    <div class="steam-2"></div>
+                    <div class="steam-3"></div>
+                </div>
+            </div>
+            <p class="mt-4">Brewing your experience...</p>
+        </div>
+    </div>
+
+    <!-- === Navigation Bar === -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <span class="brand-icon">☕</span>
+                <span class="brand-text">Artisan<br><small>Coffee Hub</small></span>
+            </a>
+            
+            <!-- Mobile Actions -->
+            <div class="d-flex align-items-center d-lg-none">
+                <button class="btn cart-btn me-3 position-relative" id="mobileCartBtn">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge">0</span>
+                </button>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <!-- Main Navigation -->
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#story">Our Story</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#roasting">Roasting</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#workshops">Workshops</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+                
+                <!-- Desktop Actions -->
+                <div class="d-none d-lg-flex align-items-center">
+                    <button class="btn cart-btn me-4 position-relative" id="desktopCartBtn">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-badge">0</span>
+                    </button>
+                    <a href="#reservation" class="btn btn-reserve">
+                        <i class="fas fa-calendar-check me-2"></i>Reserve Table
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- === Shopping Cart Sidebar === -->
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h5><i class="fas fa-shopping-bag me-2"></i>Your Order</h5>
+            <button class="btn-close btn-close-white" id="closeCart"></button>
+        </div>
+        <div class="cart-body">
+            <div id="cartItems">
+                <p class="text-center text-muted mt-5">Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="btn btn-checkout w-100 mb-3" id="checkoutBtn">Proceed to Checkout</button>
+            <button class="btn btn-clear w-100" id="clearCartBtn">Clear Cart</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- === Hero Section === -->
+    <section id="home" class="hero-section">
+        <div class="hero-video">
+            <video autoplay muted loop playsinline>
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-close-up-of-coffee-beans-42965-large.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="container">
+                <div class="row align-items-center min-vh-100">
+                    <div class="col-lg-8">
+                        <h6 class="hero-subtitle animate-text">Since 2010</h6>
+                        <h1 class="hero-title animate-text">Crafting Exceptional<br>Coffee Experiences</h1>
+                        <p class="hero-description animate-text">
+                            We source, roast, and brew the world's finest specialty coffee. 
+                            Every cup tells a story of sustainable farming, expert roasting, 
+                            and passionate craftsmanship.
+                        </p>
+                        <div class="hero-buttons animate-text">
+                            <a href="#menu" class="btn btn-explore">
+                                <i class="fas fa-mug-hot me-2"></i>Explore Menu
+                            </a>
+                            <a href="#roasting" class="btn btn-outline-light ms-3">
+                                <i class="fas fa-play-circle me-2"></i>Watch Our Process
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Hero Stats -->
+                    <div class="col-lg-4">
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <h3>500+</h3>
+                                <p>Single Origin Beans</p>
+                            </div>
+                            <div class="stat-item">
+                                <h3>98%</h3>
+                                <p>Direct Trade Sourcing</p>
+                            </div>
+                            <div class="stat-item">
+                                <h3>24h</h3>
+                                <p>Freshness Guarantee</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- === Our Story Section === -->
+    <section id="story" class="story-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="story-content">
+                        <h6 class="section-subtitle">Our Journey</h6>
+                        <h2 class="section-title">From Farm to Cup</h2>
+                        <p class="story-text">
+                            Founded in 2010, Artisan Coffee Hub began with a simple mission: 
+                            to create meaningful connections between coffee lovers and the farmers 
+                            who grow their beans. We travel directly to coffee-growing regions, 
+                            building relationships with sustainable farms.
+                        </p>
+                        <div class="story-features">
+                            <div class="feature">
+                                <div class="feature-icon">
+                                    <i class="fas fa-leaf"></i>
+                                </div>
+                                <div class="feature-content">
+                                    <h5>Sustainable Sourcing</h5>
+                                    <p>100% traceable, ethically sourced beans</p>
+                                </div>
+                            </div>
+                            <div class="feature">
+                                <div class="feature-icon">
+                                    <i class="fas fa-fire"></i>
+                                </div>
+                                <div class="feature-content">
+                                    <h5>Artisan Roasting</h5>
+                                    <p>Small-batch roasted to perfection</p>
+                                </div>
+                            </div>
+                            <div class="feature">
+                                <div class="feature-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="feature-content">
+                                    <h5>Community Focus</h5>
+                                    <p>Supporting local and global communities</p>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#" class="btn btn-learn-more">
+                            Read Our Full Story
+                            <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="story-images">
+                        <div class="image-main">
+                            <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Coffee Shop Interior" class="img-fluid" loading="lazy">
+                        </div>
+                        <div class="image-secondary">
+                            <img src="https://images.unsplash.com/photo-1587734195503-904137cec4a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                                 alt="Coffee Beans" class="img-fluid" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- === Coffee Menu Section === -->
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h6 class="section-subtitle">Our Selection</h6>
+                <h2 class="section-title">Signature Coffee Menu</h2>
+                <p class="section-description">
+                    Each creation is crafted with precision and passion
+                </p>
+            </div>
+            
+            <!-- Menu Filter -->
+            <div class="menu-filter">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="espresso">Espresso</button>
+                <button class="filter-btn" data-filter="filter">Filter</button>
+                <button class="filter-btn" data-filter="cold">Cold Brew</button>
+                <button class="filter-btn" data-filter="special">Specialties</button>
+            </div>
+            
+            <!-- Menu Grid -->
+            <div class="row g-4" id="menuGrid">
+                <!-- Menu Item 1 -->
+                <div class="col-md-6 col-lg-4 menu-item" data-category="espresso">
+                    <div class="menu-card">
+                        <div class="menu-card-header">
+                            <img src="https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Espresso" loading="lazy">
+                            <span class="menu-badge">Most Popular</span>
+                        </div>
+                        <div class="menu-card-body">
+                            <div class="menu-title">
+                                <h5>Single Origin Espresso</h5>
+                                <span class="menu-price">$4.50</span>
+                            </div>
+                            <p class="menu-description">
+                                Rich, complex espresso from Ethiopian Yirgacheffe beans. 
+                                Notes of bergamot and dark chocolate.
+                            </p>
+                            <div class="menu-footer">
+                                <div class="menu-tags">
+                                    <span class="menu-tag">Strong</span>
+                                    <span class="menu-tag">Aromatic</span>
+                                </div>
+                                <button class="btn btn-add" data-item="Single Origin Espresso" data-price="4.50">
+                                    <i class="fas fa-plus"></i> Add
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 2 -->
+                <div class="col-md-6 col-lg-4 menu-item" data-category="filter">
+                    <div class="menu-card">
+                        <div class="menu-card-header">
+                            <img src="https://images.unsplash.com/photo-1524350876685-274059332603?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Pour Over" loading="lazy">
+                        </div>
+                        <div class="menu-card-body">
+                            <div class="menu-title">
+                                <h5>V60 Pour Over</h5>
+                                <span class="menu-price">$6.75</span>
+                            </div>
+                            <p class="menu-description">
+                                Light-bodied Colombian beans with notes of red apple 
+                                and honey. Brewed to order.
+                            </p>
+                            <div class="menu-footer">
+                                <div class="menu-tags">
+                                    <span class="menu-tag">Light</span>
+                                    <span class="menu-tag">Fruity</span>
+                                </div>
+                                <button class="btn btn-add" data-item="V60 Pour Over" data-price="6.75">
+                                    <i class="fas fa-plus"></i> Add
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 3 -->
+                <div class="col-md-6 col-lg-4 menu-item" data-category="cold">
+                    <div class="menu-card">
+                        <div class="menu-card-header">
+                            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Cold Brew" loading="lazy">
+                            <span class="menu-badge new">New</span>
+                        </div>
+                        <div class="menu-card-body">
+                            <div class="menu-title">
+                                <h5>Nitro Cold Brew</h5>
+                                <span class="menu-price">$5.95</span>
+                            </div>
+                            <p class="menu-description">
+                                Smooth 18-hour cold brew infused with nitrogen. 
+                                Creamy texture with cascading effect.
+                            </p>
+                            <div class="menu-footer">
+                                <div class="menu-tags">
+                                    <span class="menu-tag">Cold</span>
+                                    <span class="menu-tag">Creamy</span>
+                                </div>
+                                <button class="btn btn-add" data-item="Nitro Cold Brew" data-price="5.95">
+                                    <i class="fas fa-plus"></i> Add
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 4 -->
+                <div class="col-md-6 col-lg-4 menu-item" data-category="special">
+                    <div class="menu-card">
+                        <div class="menu-card-header">
+                            <img src="https://images.unsplash.com/photo-1561047029-3000c68339ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Latte Art" loading="lazy">
+                        </div>
+                        <div class="menu-card-body">
+                            <div class="menu-title">
+                                <h5>Artisan Latte</h5>
+                                <span class="menu-price">$5.25</span>
+                            </div>
+                            <p class="menu-description">
+                                Perfectly steamed milk with our signature espresso blend. 
+                                Featuring handcrafted latte art.
+                            </p>
+                            <div class="menu-footer">
+                                <div class="menu-tags">
+                                    <span class="menu-tag">Milky</span>
+                                    <span class="menu-tag">Artistic</span>
+                                </div>
+                                <button class="btn btn-add" data-item="Artisan Latte" data-price="5.25">
+                                    <i class="fas fa-plus"></i> Add
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 5 -->
+                <div class="col-md-6 col-lg-4 menu-item" data-category="espresso">
+                    <div class="menu-card">
+                        <div class="menu-card-header">
+                            <img src="https://images.unsplash.com/photo-1570598912132-0ba1dc952b7d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Cappuccino" loading="lazy">
+                        </div>
+                        <div class="menu-card-body">
+                            <div class="menu-title">
+                                <h5>Traditional Cappuccino</h5>
+                                <span class="menu-price">$4.75</span>
+                            </div>
+                            <p class="menu-description">
+                                Equal parts espresso, steamed milk, and microfoam. 
+                                The classic Italian favorite.
+                            </p>
+                            <div class="menu-footer">
+                                <div class="menu-tags">
+                                    <span class="menu-tag">Classic</span>
+                                    <span class="menu-tag">Foamy</span>
+                                </div>
+                                <button class="btn btn-add" data-item="Traditional Cappuccino" data-price="4.75">
+                                    <i class="fas fa-plus"></i> Add
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 6 -->
+                <div class="col-md-6 col-lg-4 menu-item" data-category="filter">
+                    <div class="menu-card">
+                        <div class="menu-card-header">
+                            <img src="https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="French Press" loading="lazy">
+                        </div>
+                        <div class="menu-card-body">
+                            <div class="menu-title">
+                                <h5>French Press</h5>
+                                <span class="menu-price">$7.50</span>
+                            </div>
+                            <p class="menu-description">
+                                Full-bodied Brazilian beans with notes of nuts and cocoa. 
+                                Served in a 500ml press.
+                            </p>
+                            <div class="menu-footer">
+                                <div class="menu-tags">
+                                    <span class="menu-tag">Bold</span>
+                                    <span class="menu-tag">Rich</span>
+                                </div>
+                                <button class="btn btn-add" data-item="French Press" data-price="7.50">
+                                    <i class="fas fa-plus"></i> Add
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Menu CTA -->
+            <div class="text-center mt-5">
+                <a href="#" class="btn btn-view-all">
+                    View Complete Menu
+                    <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- === Roasting Process Section === -->
+    <section id="roasting" class="roasting-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="roasting-visual">
+                        <div class="roasting-steps">
+                            <div class="step active" data-step="1">
+                                <div class="step-number">01</div>
+                                <div class="step-content">
+                                    <h5>Green Beans</h5>
+                                    <p>Carefully selected raw beans</p>
+                                </div>
+                            </div>
+                            <div class="step" data-step="2">
+                                <div class="step-number">02</div>
+                                <div class="step-content">
+                                    <h5>First Crack</h5>
+                                    <p>Developing flavor profiles</p>
+                                </div>
+                            </div>
+                            <div class="step" data-step="3">
+                                <div class="step-number">03</div>
+                                <div class="step-content">
+                                    <h5>Development</h5>
+                                    <p>Perfecting roast levels</p>
+                                </div>
+                            </div>
+                            <div class="step" data-step="4">
+                                <div class="step-number">04</div>
+                                <div class="step-content">
+                                    <h5>Cooling</h5>
+                                    <p>Locking in freshness</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="roasting-content">
+                        <h6 class="section-subtitle">Our Craft</h6>
+                        <h2 class="section-title">The Art of Roasting</h2>
+                        <p class="roasting-text">
+                            Our master roasters have perfected the delicate balance of time, 
+                            temperature, and technique. Each batch is monitored with precision 
+                            to unlock the unique characteristics of every bean.
+                        </p>
+                        <div class="roasting-features">
+                            <div class="roasting-feature">
+                                <i class="fas fa-thermometer-half"></i>
+                                <div>
+                                    <h5>Precision Control</h5>
+                                    <p>Digital monitoring for consistent results</p>
+                                </div>
+                            </div>
+                            <div class="roasting-feature">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <h5>Small Batches</h5>
+                                    <p>Roasted daily for maximum freshness</p>
+                                </div>
+                            </div>
+                            <div class="roasting-feature">
+                                <i class="fas fa-seedling"></i>
+                                <div>
+                                    <h5>Sustainable</h5>
+                                    <p>Energy-efficient roasting process</p>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#" class="btn btn-learn-more">
+                            Tour Our Roastery
+                            <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+<!-- === Workshops Section === -->
+<section id="workshops" class="workshops-section py-5" style="background: #f8f5f2;">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h6 class="section-subtitle mb-3" style="color: #5D4037; letter-spacing: 3px; font-weight: 600;">LEARN WITH US</h6>
+                <h2 class="mb-4" style="font-family: 'Cormorant Garamond', serif; font-size: 3rem; color: #2C1810;">Coffee Workshops</h2>
+                <p class="lead" style="color: #666; max-width: 600px; margin: 0 auto;">
+                    Master the art of coffee with our expert-led workshops
+                </p>
+            </div>
+        </div>
+        
+        <!-- Workshop Cards - FIXED GRID -->
+        <div class="row">
+            <!-- Workshop 1 -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="workshop-card" style="background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.08); height: 100%;">
+                    <div class="workshop-images">
+                        <div class="main-image" style="height: 200px; overflow: hidden; position: relative;">
+                            <img src="https://images.unsplash.com/photo-1512568400610-62da28bc8a13?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 class="img-fluid w-100 h-100" alt="Latte Art Workshop" style="object-fit: cover;">
+                            <div class="date-badge" style="position: absolute; top: 15px; right: 15px; background: #5D4037; color: white; padding: 6px 15px; border-radius: 20px; font-weight: 600;">
+                                Mar 15
+                            </div>
+                        </div>
+                        <div class="thumbnail-images" style="display: flex; height: 100px;">
+                            <img src="https://images.unsplash.com/photo-1570598912132-0ba1dc952b7d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                                 class="img-fluid" alt="Latte Art" style="width: 50%; height: 100%; object-fit: cover; border-right: 2px solid white;">
+                            <img src="https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                                 class="img-fluid" alt="Coffee Workshop" style="width: 50%; height: 100%; object-fit: cover;">
+                        </div>
+                    </div>
+                    <div class="workshop-content p-4">
+                        <h5 style="color: #2C1810; font-weight: 700; margin-bottom: 1rem;">Latte Art Masterclass</h5>
+                        <p style="color: #666; line-height: 1.6; margin-bottom: 1.5rem;">
+                            Learn to create beautiful latte art designs with professional techniques.
+                        </p>
+                        <div class="workshop-details" style="display: flex; justify-content: space-between; border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 1rem 0; margin: 1.5rem 0;">
+                            <div class="text-center">
+                                <i class="fas fa-clock mb-2" style="color: #5D4037; font-size: 1.2rem;"></i>
+                                <div style="color: #666; font-size: 0.9rem;">3 Hours</div>
+                            </div>
+                            <div class="text-center">
+                                <i class="fas fa-user-friends mb-2" style="color: #5D4037; font-size: 1.2rem;"></i>
+                                <div style="color: #666; font-size: 0.9rem;">8 Spots Left</div>
+                            </div>
+                            <div class="text-center">
+                                <i class="fas fa-dollar-sign mb-2" style="color: #5D4037; font-size: 1.2rem;"></i>
+                                <div style="color: #666; font-size: 0.9rem;"><span class="workshop-price">$89</span></div>
+                            </div>
+                        </div>
+                        <button class="btn btn-book-workshop w-100 py-2" data-price="89" aria-label="Book Latte Art Masterclass" style="background: #5D4037; color: white; border: none; border-radius: 25px; font-weight: 600;">
+                            <i class="fas fa-calendar-check me-2"></i>Book Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Workshop 2 -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="workshop-card" style="background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.08); height: 100%;">
+                    <div class="workshop-images">
+                        <div class="main-image" style="height: 200px; overflow: hidden; position: relative;">
+                            <img src="https://images.unsplash.com/photo-1510707577715-73764d8b4b3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 class="img-fluid w-100 h-100" alt="Brewing Workshop" style="object-fit: cover;">
+                            <div class="date-badge" style="position: absolute; top: 15px; right: 15px; background: #5D4037; color: white; padding: 6px 15px; border-radius: 20px; font-weight: 600;">
+                                Mar 22
+                            </div>
+                        </div>
+                        <div class="thumbnail-images" style="display: flex; height: 100px;">
+                            <img src="https://images.unsplash.com/photo-1524350876685-274059332603?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                                 class="img-fluid" alt="Pour Over" style="width: 50%; height: 100%; object-fit: cover; border-right: 2px solid white;">
+                            <img src="https://images.unsplash.com/photo-1587734195503-904137cec4a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                                 class="img-fluid" alt="Coffee Beans" style="width: 50%; height: 100%; object-fit: cover;">
+                        </div>
+                    </div>
+                    <div class="workshop-content p-4">
+                        <h5 style="color: #2C1810; font-weight: 700; margin-bottom: 1rem;">Home Brewing Essentials</h5>
+                        <p style="color: #666; line-height: 1.6; margin-bottom: 1.5rem;">
+                            Master various brewing methods for perfect coffee at home.
+                        </p>
+                        <div class="workshop-details" style="display: flex; justify-content: space-between; border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 1rem 0; margin: 1.5rem 0;">
+                            <div class="text-center">
+                                <i class="fas fa-clock mb-2" style="color: #5D4037; font-size: 1.2rem;"></i>
+                                <div style="color: #666; font-size: 0.9rem;">2.5 Hours</div>
+                            </div>
+                            <div class="text-center">
+                                <i class="fas fa-user-friends mb-2" style="color: #5D4037; font-size: 1.2rem;"></i>
+                                <div style="color: #666; font-size: 0.9rem;">12 Spots Left</div>
+                            </div>
+                            <div class="text-center">
+                                <i class="fas fa-dollar-sign mb-2" style="color: #5D4037; font-size: 1.2rem;"></i>
+                                <div style="color: #666; font-size: 0.9rem;"><span class="workshop-price">$65</span></div>
+                            </div>
+                        </div>
+                        <button class="btn btn-book-workshop w-100 py-2" data-price="65" aria-label="Book Home Brewing Essentials" style="background: #5D4037; color: white; border: none; border-radius: 25px; font-weight: 600;">
+                            <i class="fas fa-calendar-check me-2"></i>Book Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Workshop 3 -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="workshop-card" style="background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.08); height: 100%;">
+                    <div class="workshop-images">
+                        <div class="main-image" style="height: 200px; overflow: hidden; position: relative;">
+                            <img src="https://images.unsplash.com/photo-1587734195507-6f5e8b2e5c0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 class="img-fluid w-100 h-100" alt="Tasting Workshop" style="object-fit: cover;">
+                            <div class="date-badge" style="position: absolute; top: 15px; right: 15px; background: #5D4037; color: white; padding: 6px 15px; border-radius: 20px; font-weight: 600;">
+                                Apr 5
+                            </div>
+                        </div>
+                        <div class="thumbnail-images" style="display: flex; height: 100px;">
+                            <img src="https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                                 class="img-fluid" alt="Coffee Tasting" style="width: 50%; height: 100%; object-fit: cover; border-right: 2px solid white;">
+                            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                                 class="img-fluid" alt="Coffee Cupping" style="width: 50%; height: 100%; object-fit: cover;">
+                        </div>
+                    </div>
+                    <div class="workshop-content p-4">
+                        <h5 style="color: #2C1810; font-weight: 700; margin-bottom: 1rem;">Cupping & Tasting</h5>
+                        <p style="color: #666; line-height: 1.6; margin-bottom: 1.5rem;">
+                            Develop your palate and learn professional coffee tasting techniques.
+                        </p>
+                        <div class="workshop-details" style="display: flex; justify-content: space-between; border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 1rem 0; margin: 1.5rem 0;">
+                            <div class="text-center">
+                                <i class="fas fa-clock mb-2" style="color: #5D4037; font-size: 1.2rem;"></i>
+                                <div style="color: #666; font-size: 0.9rem;">2 Hours</div>
+                            </div>
+                            <div class="text-center">
+                                <i class="fas fa-user-friends mb-2" style="color: #5D4037; font-size: 1.2rem;"></i>
+                                <div style="color: #666; font-size: 0.9rem;">6 Spots Left</div>
+                            </div>
+                            <div class="text-center">
+                                <i class="fas fa-dollar-sign mb-2" style="color: #5D4037; font-size: 1.2rem;"></i>
+                                <div style="color: #666; font-size: 0.9rem;"><span class="workshop-price">$75</span></div>
+                            </div>
+                        </div>
+                        <button class="btn btn-book-workshop w-100 py-2" data-price="75" aria-label="Book Cupping & Tasting" style="background: #5D4037; color: white; border: none; border-radius: 25px; font-weight: 600;">
+                            <i class="fas fa-calendar-check me-2"></i>Book Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    <!-- === Reservation Section === -->
+    <section id="reservation" class="reservation-section">
+        <div class="container">
+            <div class="reservation-card">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <div class="reservation-content">
+                            <h6 class="section-subtitle">Visit Us</h6>
+                            <h2 class="section-title">Book Your Experience</h2>
+                            <p class="reservation-text">
+                                Reserve a table for the ultimate coffee experience. 
+                                Perfect for meetings, study sessions, or casual gatherings.
+                            </p>
+                            <div class="reservation-features">
+                                <div class="feature">
+                                    <i class="fas fa-wifi"></i>
+                                    <span>High-Speed WiFi</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-plug"></i>
+                                    <span>Power Outlets</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-users"></i>
+                                    <span>Group Friendly</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-paw"></i>
+                                    <span>Pet Friendly</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <form class="reservation-form">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" placeholder="Your Name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="email" class="form-control" placeholder="Email Address" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="date" class="form-control" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <select class="form-control" required>
+                                        <option value="">Time</option>
+                                        <option>08:00 AM</option>
+                                        <option>10:00 AM</option>
+                                        <option>12:00 PM</option>
+                                        <option>02:00 PM</option>
+                                        <option>04:00 PM</option>
+                                        <option>06:00 PM</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <select class="form-control" required>
+                                        <option value="">Guests</option>
+                                        <option>1 Person</option>
+                                        <option>2 People</option>
+                                        <option>3-4 People</option>
+                                        <option>5-6 People</option>
+                                        <option>7+ People</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="tel" class="form-control" placeholder="Phone Number">
+                                </div>
+                                <div class="col-12">
+                                    <textarea class="form-control" rows="3" placeholder="Special Requests"></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-reserve-submit w-100">
+                                        <i class="fas fa-calendar-check me-2"></i>
+                                        Confirm Reservation
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- === Contact Section === -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <div class="contact-info">
+                        <h6 class="section-subtitle">Get In Touch</h6>
+                        <h2 class="section-title">Visit Our Hub</h2>
+                        <p class="contact-text">
+                            Come experience our passion for coffee in person. 
+                            We're located in the heart of the city.
+                        </p>
+                        
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <h5>Location</h5>
+                                    <p>456 Brew Street, Metropolis, 10001</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <h5>Hours</h5>
+                                    <p>Mon-Fri: 6:30 AM - 10:00 PM<br>
+                                    Sat-Sun: 7:00 AM - 11:00 PM</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <div>
+                                    <h5>Phone</h5>
+                                    <p>(555) 123-4567</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <div>
+                                    <h5>Email</h5>
+                                    <p>hello@artisancoffeehub.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-8">
+                    <div class="contact-map">
+                        <!-- Map Placeholder - In production, replace with Google Maps -->
+                        <div class="map-placeholder">
+                            <div class="map-overlay">
+                                <h4>Our Location</h4>
+                                <p>456 Brew Street, Metropolis</p>
+                                <a href="#" class="btn btn-get-directions">
+                                    <i class="fas fa-directions me-2"></i>
+                                    Get Directions
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- === Newsletter Section === -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-card">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <div class="newsletter-content">
+                            <h3>Join Our Coffee Club</h3>
+                            <p>
+                                Subscribe to receive exclusive offers, brewing tips, 
+                                and updates on new arrivals.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <form class="newsletter-form">
+                            <div class="input-group">
+                                <input type="email" class="form-control" placeholder="Your email address" required>
+                                <button class="btn btn-subscribe" type="submit">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                            <p class="newsletter-note">
+                                We respect your privacy. Unsubscribe at any time.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- === Footer === -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <div class="footer-brand">
+                        <span class="brand-icon">☕</span>
+                        <div class="brand-text">
+                            <h4>Artisan Coffee Hub</h4>
+                            <p class="brand-tagline">Crafting exceptional coffee experiences since 2010</p>
+                        </div>
+                    </div>
+                    <p class="footer-description mt-4">
+                        We are passionate about every step of the coffee journey, 
+                        from sustainable sourcing to perfect brewing.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-4 mb-5 mb-md-0">
+                    <h5 class="footer-heading">Explore</h5>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#story">Our Story</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#roasting">Roasting</a></li>
+                        <li><a href="#workshops">Workshops</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-4 mb-5 mb-md-0">
+                    <h5 class="footer-heading">Resources</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Brewing Guides</a></li>
+                        <li><a href="#">Coffee Blog</a></li>
+                        <li><a href="#">Sustainability</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press Kit</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4 col-md-4">
+                    <h5 class="footer-heading">Visit Us</h5>
+                    <div class="footer-contact">
+                        <p><i class="fas fa-map-marker-alt me-2"></i>456 Brew Street, Metropolis</p>
+                        <p><i class="fas fa-phone me-2"></i>(555) 123-4567</p>
+                        <p><i class="fas fa-envelope me-2"></i>hello@artisancoffeehub.com</p>
+                    </div>
+                    <div class="payment-methods">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-cc-amex"></i>
+                        <i class="fab fa-cc-apple-pay"></i>
+                        <i class="fab fa-cc-paypal"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="footer-divider">
+            
+            <div class="footer-bottom">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p class="copyright">
+                            &copy; 2024 Artisan Coffee Hub. All rights reserved.
+                        </p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <div class="footer-legal">
+                            <a href="#">Privacy Policy</a>
+                            <a href="#">Terms of Service</a>
+                            <a href="#">Cookie Policy</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- === Back to Top Button === -->
+    <button id="backToTop" class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- === Toast Container === -->
+    <div class="toast-container"></div>
+
+    <!-- === Scripts === -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
